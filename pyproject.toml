@@ -1,0 +1,169 @@
+[build-system]
+requires = ["hatchling>=1.21.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "caterya"
+version = "3.0.0"
+description = "CATERYA Framework — Physics-Inspired AI Evaluation with Decentralized Consensus"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "CATERYA Tech", email = "core@caterya.eth" },
+]
+keywords = [
+    "ai-evaluation", "fairness", "physics-inspired", "blockchain",
+    "quantum-computing", "decentralized", "causal-inference",
+    "golden-triangle", "cos-score",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Core (v2.0 compat — always installed)
+# numpy>=2.2.0 and scipy>=1.13.0 are required for Python 3.12+ binary wheels.
+# scipy<1.13.0 has no pre-built wheels for Python 3.12+ and requires gfortran.
+dependencies = [
+    "numpy>=2.2.0",
+    "scipy>=1.13.0",
+    "pydantic>=2.5.0,<3.0.0",
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "strawberry-graphql>=0.217.0",
+    "httpx>=0.26.0",
+    "aiohttp>=3.9.0",
+    "rich>=13.7.0",
+    "typer>=0.9.0",
+    "python-dotenv>=1.0.0",
+    "structlog>=24.1.0",
+    "babel>=2.14.0",
+]
+
+[project.optional-dependencies]
+# v3.0 — Decentralized Nodes
+# IMPORTANT: libp2p==0.6.0 transitively requires multiaddr==0.0.11.
+# Do NOT pin multiaddr separately — libp2p's resolver handles it.
+# Old libp2p==0.1.5 required multiaddr>=0.0.9,<0.1.0 which conflicted
+# with any separate multiaddr>=1.4.0 pin.
+decentralized = [
+    "libp2p==0.6.0",
+    "py-cid>=0.3.0",
+    "aiohttp>=3.9.0",
+]
+
+# v3.0 — DAO tooling
+dao = [
+    "web3>=6.15.0",
+    "eth-account>=0.11.0",
+    "eth-abi>=5.0.0",
+    "ens>=0.10.0",
+    "py-solc-x>=2.0.0",
+]
+
+# v3.0 — Certified Marketplace
+marketplace = [
+    "web3>=6.15.0",
+    "eth-account>=0.11.0",
+    "aiofiles>=23.2.0",
+]
+
+# v3.0 — Quantum Metrics expansion
+quantum = [
+    "pennylane>=0.35.0",
+    "pennylane-lightning>=0.35.0",
+    "qiskit>=1.0.0",
+    "qiskit-aer>=0.13.0",
+]
+
+# v3.0 — Causal Ethics Engine
+causal = [
+    "dowhy>=0.11.0",
+    "networkx>=3.2.0",
+    "pandas>=2.2.0",
+    "statsmodels>=0.14.0",
+]
+
+# v4.0 stub — Neuromorphic
+neuromorphic = [
+    "lava-nc>=0.9.0",
+]
+
+# Testing
+test = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "hypothesis>=6.98.0",
+    "aioresponses>=0.7.6",
+]
+
+# Docs
+docs = [
+    "sphinx>=7.2.0",
+    "sphinx-rtd-theme>=2.0.0",
+    "myst-parser>=2.0.0",
+    "sphinx-autodoc-typehints>=1.25.0",
+]
+
+# Dev (includes test + docs)
+dev = [
+    "caterya[test,docs]",
+    "ruff>=0.2.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+    "ipython>=8.21.0",
+]
+
+# Full install — all v3.0 features
+all = [
+    "caterya[decentralized,dao,marketplace,quantum,causal]",
+]
+
+[project.scripts]
+caterya        = "caterya.cli:app"
+caterya-node   = "caterya.decentralized.cli:node_app"
+caterya-market = "caterya.marketplace.cli:market_app"
+
+[project.urls]
+Homepage      = "https://caterya.eth.limo"
+Documentation = "https://docs.caterya.eth.limo"
+Repository    = "https://github.com/cateryatech/caterya-framework"
+Changelog     = "https://github.com/cateryatech/caterya-framework/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/caterya"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths    = ["tests"]
+addopts      = "-v --cov=src/caterya --cov-report=term-missing --cov-fail-under=80"
+
+[tool.ruff]
+line-length    = 100
+target-version = "py311"
+src            = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "ANN"]
+ignore = ["ANN101", "ANN102", "ANN401"]
+
+[tool.mypy]
+python_version         = "3.11"
+strict                 = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pennylane.*", "qiskit.*", "dowhy.*", "web3.*", "libp2p.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["src/caterya"]
+omit   = ["*/tests/*", "*/neuromorphic/*"]

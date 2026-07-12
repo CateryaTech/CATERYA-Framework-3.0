@@ -1,0 +1,104 @@
+# CATERYA Framework v3.0 — Bahasa Indonesia Localization
+# Language: id
+# Charset: UTF-8
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: caterya 3.0.0\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Decentralized Node
+msgid "Starting CATERYA evaluation node..."
+msgstr "Memulai node evaluasi CATERYA..."
+
+msgid "Node started successfully"
+msgstr "Node berhasil dimulai"
+
+msgid "Connecting to P2P network..."
+msgstr "Menghubungkan ke jaringan P2P..."
+
+msgid "Running BFT consensus round..."
+msgstr "Menjalankan putaran konsensus BFT..."
+
+msgid "Consensus reached"
+msgstr "Konsensus tercapai"
+
+msgid "Consensus failed — insufficient quorum"
+msgstr "Konsensus gagal — kuorum tidak cukup"
+
+msgid "Node stopped."
+msgstr "Node dihentikan."
+
+# Marketplace
+msgid "Registering AI model on CATERYA marketplace..."
+msgstr "Mendaftarkan model AI di marketplace CATERYA..."
+
+msgid "Generating zk-SNARK proof..."
+msgstr "Membuat bukti zk-SNARK..."
+
+msgid "Uploading evaluation report to IPFS..."
+msgstr "Mengunggah laporan evaluasi ke IPFS..."
+
+msgid "Model registered"
+msgstr "Model terdaftar"
+
+msgid "Certification tier"
+msgstr "Tingkat sertifikasi"
+
+msgid "COS Score"
+msgstr "Skor COS"
+
+msgid "Searching marketplace..."
+msgstr "Mencari di marketplace..."
+
+# DAO
+msgid "Submitting weight update proposal..."
+msgstr "Mengajukan proposal pembaruan bobot..."
+
+msgid "Proposal submitted"
+msgstr "Proposal diajukan"
+
+msgid "Current Golden Triangle weights:"
+msgstr "Bobot Golden Triangle saat ini:"
+
+msgid "Accuracy"
+msgstr "Akurasi"
+
+msgid "Fairness"
+msgstr "Keadilan"
+
+msgid "Safety"
+msgstr "Keamanan"
+
+# Quantum
+msgid "Running quantum entanglement fairness test..."
+msgstr "Menjalankan uji keadilan belitan kuantum..."
+
+msgid "Fairness violation detected!"
+msgstr "Pelanggaran keadilan terdeteksi!"
+
+msgid "Running VQE fairness optimization..."
+msgstr "Menjalankan optimasi keadilan VQE..."
+
+# Causal
+msgid "Evaluating counterfactual fairness..."
+msgstr "Mengevaluasi keadilan kontrafaktual..."
+
+msgid "Counterfactual fairness score"
+msgstr "Skor keadilan kontrafaktual"
+
+msgid "COS adjusted by causal multiplier"
+msgstr "COS disesuaikan oleh pengganda kausal"
+
+# General
+msgid "Evaluation complete."
+msgstr "Evaluasi selesai."
+
+msgid "Error"
+msgstr "Kesalahan"
+
+msgid "Warning"
+msgstr "Peringatan"

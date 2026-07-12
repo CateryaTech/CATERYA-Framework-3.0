@@ -1,0 +1,14 @@
+# Streamlit Cloud apt-get packages (packages.txt)
+# =================================================
+# These are installed via apt-get BEFORE pip install.
+#
+# NOTE: gfortran and libopenblas-dev are NOT needed when using
+# pre-built binary wheels for scipy/numpy. They are listed here
+# as a fallback in case pip falls back to source build on
+# an exotic platform. On standard Streamlit Cloud (x86_64 Debian),
+# binary wheels are used and these have zero effect on install time.
+#
+# If scipy still fails to build from source, the real fix is to
+# use a higher version (>=1.13.0) which has pre-built wheels.
+
+build-essential
